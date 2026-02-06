@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Data Sheet (CS Form 212)</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="doc-header">
+    <div class="container">
+      <h1>PERSONAL DATA SHEET</h1>
+      <p>Civil Service Form No. 212 (Revised 2017)</p>
+    </div>
+  </header>
+
+  <main class="container document">
+
+    <div class="notice">
+
+    <section class="form-section">
+      <h2>I. PERSONAL INFORMATION</h2>
+
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label text-primary">Surname</label>
+          <input id="sname" class="form-control" type="text" placeholder="Enter Surname">
+          <div id="snameError" class="invalid-feedback">Please fill up this field</div>
+        </div>
+        <div class="col-md-3">
+          <label>First Name</label>
+          <input id="fname" class="form-control" type="text" placeholder="Enter First Name">
+          <div id="fnameError" class="invalid-feedback">Please fill up this field</div>
+        </div>
+        <div class="col-md-3">
+          <label>Middle Name</label>
+          <input id="mname" class="form-control" type="text" placeholder="Enter Middle Name">
+          <div id="mnameError" class="invalid-feedback">Please fill up this field</div>
+        </div>
+        <div class="col-md-3">
+          <label>Name Extension</label>
+          <input id="next" class="form-control" type="text" placeholder="Enter Name Extension">
+          <div id="nextError" class="invalid-feedback">Please fill up this field</div>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-2">
+        <div class="col-md-6">
+          <label>Date of Birth</label>
+          <input type="date" id="dob" class="form-control">
+          <div id="dobError" class="invalid-feedback">Please fill up this field</div>
+        </div>
+        <div class="col-md-6">
+          <label>Place of Birth</label>
+          <input type="text" id="pob" class="form-control">
+          <div id="pobError" class="invalid-feedback">Please fill up this field</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>II. FAMILY BACKGROUND</h2>
+
+      <h3>Spouse</h3>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label>Surname</label>
+          <input type="text" id="spSname" class="form-control">
+          <div id="spSnameError" class="invalid-feedback">Please fill up this field</div>
+        </div>
+        <div class="col-md-4">
+          <label>First Name</label>
+          <input type="text" id="spFname" class="form-control">
+          <div id="spFnameError" class="invalid-feedback">Please fill up this field</div>
+        </div>
+        <div class="col-md-4">
+          <label>Middle Name</label>
+          <input type="text" id="spMname" class="form-control">
+          <div id="spMnameError" class="invalid-feedback">Please fill up this field</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>III. EDUCATIONAL BACKGROUND</h2>
+
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>School Name</th>
+              <th>Degree</th>
+              <th>Year Graduated</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Elementary</td>
+              <td><input id="elemSchool" class="form-control"></td>
+              <td><input id="elemDegree" class="form-control"></td>
+              <td><input id="elemYear" class="form-control"></td>
+            </tr>
+            <tr>
+              <td>Secondary</td>
+              <td><input id="secSchool" class="form-control"></td>
+              <td><input id="secDegree" class="form-control"></td>
+              <td><input id="secYear" class="form-control"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="signature-area">
+      <div>
+        <div class="line"></div>
+        <span>Signature</span>
+      </div>
+      <div>
+        <div class="line"></div>
+        <span>Date</span>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="submitButton" class="btn-solid" type="button">Submit</button>
+    </div>
+
+  </main>
+
+  <script type="text/javascript">
+    document.getElementById("submitButton").addEventListener("click", function() {
+
+      var surname = document.getElementById("sname").value;
+      var firstname = document.getElementById("fname").value;
+      var middlename = document.getElementById("mname").value;
+      var nameextension = document.getElementById("next").value;
+      var dob = document.getElementById("dob").value;
+      var pob = document.getElementById("pob").value;
+      var spouseSurname = document.getElementById("spSname").value;
+      var spouseFirstname = document.getElementById("spFname").value;
+      var spouseMiddlename = document.getElementById("spMname").value;
+      var elemSchool = document.getElementById("elemSchool").value;
+      var elemDegree = document.getElementById("elemDegree").value;
+      var elemYear = document.getElementById("elemYear").value;
+      var secSchool = document.getElementById("secSchool").value;
+      var secDegree = document.getElementById("secDegree").value;
+      var secYear = document.getElementById("secYear").value;
+
+      function checkField(inputId, errorId) {
+        var input = document.getElementById(inputId);
+        var error = document.getElementById(errorId);
+
+        if (input.value.trim() === "") {
+          input.classList.add("is-invalid");
+          input.classList.remove("is-valid");
+          error.style.display = "block";
+        } else {
+          input.classList.remove("is-invalid");
+          input.classList.add("is-valid");
+          error.style.display = "none";
+        }
+      }
+
+      checkField("sname", "snameError");
+      checkField("fname", "fnameError");
+      checkField("mname", "mnameError");
+      checkField("next", "nextError");
+      checkField("dob", "dobError");
+      checkField("pob", "pobError");
+      checkField("spSname", "spSnameError");
+      checkField("spFname", "spFnameError");
+      checkField("spMname", "spMnameError");
+
+      console.log("Surname: " + surname);
+      console.log("First Name: " + firstname);
+      console.log("Middle Name: " + middlename);
+      console.log("Name Extension: " + nameextension);
+      console.log("Date of Birth: " + dob);
+      console.log("Place of Birth: " + pob);
+      console.log("Spouse Surname: " + spouseSurname);
+      console.log("Spouse First Name: " + spouseFirstname);
+      console.log("Spouse Middle Name: " + spouseMiddlename);
+      console.log("Elementary School: " + elemSchool);
+      console.log("Elementary Degree: " + elemDegree);
+      console.log("Elementary Year Graduated: " + elemYear);
+      console.log("Secondary School: " + secSchool);
+      console.log("Secondary Degree: " + secDegree);
+      console.log("Secondary Year Graduated: " + secYear);
+    });
+  </script>
+
+</body>
+</html>

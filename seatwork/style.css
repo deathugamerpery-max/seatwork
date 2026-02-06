@@ -1,0 +1,131 @@
+:root {
+  --black: #111;
+  --gray-dark: #444;
+  --gray: #777;
+  --gray-light: #e5e5e5;
+  --gray-bg: #f7f7f7;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #fff;
+  color: var(--black);
+}
+
+/* headerstart */
+.doc-header {
+  border-bottom: 2px solid var(--black);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.doc-header h1 {
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+/* headerend */
+
+.doc-header p {
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+/* documentstart */
+.document {
+  max-width: 1100px;
+  margin: 2rem auto;
+}
+/* docunentend */
+
+
+/* sectionstart */
+.form-section {
+  border: 1px solid var(--black);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.form-section h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+/* scetionend */
+
+.form-section h3 {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+/* inputstart */
+label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--gray-dark);
+  padding: 0.35rem 0.5rem;
+  font-size: 0.85rem;
+}
+/* inputend */
+
+/* tablestart */
+.table {
+  font-size: 0.8rem;
+}
+
+.table thead {
+  background: var(--gray-light);
+}
+
+.table input {
+  border: none;
+  border-bottom: 1px solid var(--gray-dark);
+}
+/* tableend */
+
+/* signaturestart */
+.signature-area {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+}
+
+.signature-area .line {
+  width: 260px;
+  border-bottom: 1px solid var(--black);
+  margin-bottom: 0.25rem;
+}
+
+.signature-area span {
+  font-size: 0.75rem;
+}
+/* signatureend */
+
+/* actionstart */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn-outline {
+  border: 1px solid var(--black);
+  background: none;
+  padding: 0.5rem 1.5rem;
+}
+
+.btn-solid {
+  background: var(--black);
+  color: white;
+  border: none;
+  padding: 0.5rem 1.5rem;
+}
+/* actionend */
